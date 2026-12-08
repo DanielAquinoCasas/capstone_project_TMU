@@ -1,0 +1,16 @@
+# Data manipulation
+pandas
+numpy==2.2.6
+
+# Data visualization
+matplotlib
+
+# Statistical analysis
+scipy==1.16.3
+
+# Machine learning and class imbalance
+scikit-learn==1.8.0
+imbalanced-learn==0.14.2
+
+# Jupyter notebook kernel
+ipykernel
