@@ -1,119 +1,152 @@
 # Housing Affordability Dissatisfaction in Canada
 
-### A Data Analytics and Machine Learning Capstone Project
+A data analytics and machine learning capstone project investigating housing affordability dissatisfaction among Canadian households using the 2022 Canadian Housing Survey (CHS).
+
+**Author:** Daniel Aquino  
+**Institution:** Toronto Metropolitan University (TMU)  
+**Course:** CIND 820 – Capstone Project
 
 ## Project Overview
 
-This project investigates housing affordability dissatisfaction among Canadian households using the **2022 Canadian Housing Survey (CHS)**.
+Housing affordability is an important dimension of household well-being. This project examines how dissatisfaction with housing affordability varies across socioeconomic and housing characteristics, and evaluates whether machine learning can identify households more likely to report dissatisfaction.
 
-The objective is to understand how household income, dwelling ownership, household composition, geographic location, and housing characteristics are associated with dissatisfaction with housing affordability.
-
-The project combines exploratory data analysis, survey-weighted statistics, and machine learning to identify patterns and evaluate the predictability of housing affordability dissatisfaction.
+The project combines survey-weighted statistical analysis, exploratory data analysis and binary classification in Python.
 
 ## Research Questions
 
-1. What proportion of Canadian households reported dissatisfaction with housing affordability in 2022?
-2. Which household, financial, dwelling, and geographic characteristics are associated with housing affordability dissatisfaction?
-3. Can machine learning models predict housing affordability dissatisfaction using household and dwelling characteristics?
-4. Which variables contribute most to model predictions?
+1. What proportion of Canadian households report dissatisfaction with housing affordability?
+2. How does housing affordability dissatisfaction vary across household and dwelling characteristics?
+3. How effectively can machine learning models predict housing affordability dissatisfaction?
 
 ## Dataset
 
-**Source:** Statistics Canada — Canadian Housing Survey (2022), Public Use Microdata File (PUMF).
+The analysis uses Statistics Canada's 2022 Canadian Housing Survey Public Use Microdata File (PUMF) and accompanying bootstrap weights file.
 
-**Dataset:** Approximately 38,657 household records.
+- Original microdata: 38,657 observations and 103 variables.
+- Analytical dataset: 38,349 observations after excluding 308 unstated target responses.
+- Target variable: `dissatisfied` (0 = not dissatisfied, 1 = dissatisfied).
+- Minority class: approximately 11.75% of the analytical sample.
+- Survey weights (`PFWEIGHT`) are used to estimate population-level dissatisfaction; bootstrap weights are used to estimate uncertainty for the overall prevalence.
 
-**Target variable:** `PDWS_10C` — Dwelling satisfaction: affordability.
-
-The binary classification target is defined as:
-
-- `1` — Dissatisfied or very dissatisfied
-- `0` — Not dissatisfied
-- Missing responses are excluded from target-based analysis.
-
-Household survey weights (`PFWEIGHT`) are used for population-level descriptive estimates.
+Selected predictors include household income, shelter cost, dwelling type, dwelling condition, household size, ownership status and province.
 
 ## Methodology
 
-**1. Data Profiling and Audit**
+1. **Data profiling and cleaning:** inspect data structure, missing values, reserved response codes and class distribution.
+2. **Exploratory and statistical analysis:** examine weighted dissatisfaction rates, categorical associations using Cramér's V, and numerical associations using point-biserial correlation.
+3. **Data preprocessing:** use median and most-frequent imputation, one-hot encoding and standardization within preprocessing pipelines.
+4. **Machine learning:** compare a dummy baseline, Logistic Regression, Decision Tree, Random Forest and Support Vector Machine (SVM).
+5. **Class imbalance and validation:** use a stratified 70/30 train-test split for the final modelling stage, stratified five-fold cross-validation and random oversampling restricted to training folds. Evaluate class weighting and hyperparameter optimization as additional strategies.
+6. **Model selection:** compare effectiveness, stability, computational efficiency and interpretability; evaluate the selected model on the reserved test split.
+7. **Model interpretation:** use permutation importance to examine the predictive contribution of individual features.
 
-- Examine variable distributions and missing values.
-- Validate survey codes and categories.
-- Evaluate target-class imbalance.
-- Compare weighted and unweighted statistics.
+## Key Findings
 
-**2. Exploratory Data Analysis (EDA)**
+- Estimated survey-weighted housing affordability dissatisfaction is **14.55%** (95% confidence interval: 13.80%–15.31%). The unweighted sample rate is approximately 11.75%.
+- Households in apartments in buildings with five or more storeys report a weighted dissatisfaction rate of **26.70%**, compared with **10.71%** for single-detached houses.
+- Weighted dissatisfaction increases from **11.78%** among households spending less than 30% of income on shelter to **27.36%** among those spending more than 100%.
+- Households dissatisfied or very dissatisfied with their dwelling condition report an affordability dissatisfaction rate of **37.92%**, compared with **4.79%** among those very satisfied with their dwelling condition.
+- Shelter cost is the most important predictor in the selected model according to permutation importance. These results indicate associations and predictive contributions, not causal relationships.
 
-- Examine affordability dissatisfaction by province.
-- Compare dwelling ownership groups.
-- Analyze household size and annual income.
-- Visualize survey-weighted dissatisfaction rates.
+## Machine Learning Results
 
-**3. Data Preprocessing**
+Logistic Regression with random oversampling was selected as the champion model. Although the optimized Random Forest achieved a higher mean cross-validation F1-score (0.3175 versus 0.3025), Logistic Regression offered a practical balance of recall, computational efficiency and interpretability.
 
-- Select relevant predictors.
-- Handle missing values.
-- Encode categorical features.
-- Prepare training and testing datasets.
+| Metric | Cross-validation mean | Final test set |
+|---|---:|---:|
+| Accuracy | 0.6535 | 0.6578 |
+| Balanced accuracy | 0.6477 | 0.6484 |
+| Precision | 0.1981 | 0.1998 |
+| Recall | 0.6400 | 0.6361 |
+| F1-score | 0.3025 | 0.3040 |
+| ROC-AUC | 0.6928 | 0.6981 |
+| Average precision | 0.2332 | 0.2351 |
 
-**4. Machine Learning** *(planned)*
+The selected model identifies approximately 64% of dissatisfied observations in the test set. However, its precision of approximately 20% means that many positive predictions are false positives. The model is therefore more appropriate as an exploratory analytical tool than as a standalone system for individual eligibility or benefit decisions.
 
-- Dummy classifier
-- Logistic regression
-- Decision tree
-- Random forest
+## Tools and Technologies
 
-**5. Model Evaluation** *(planned)*
+| Tool | Purpose |
+|---|---|
+| Python | Analytical programming |
+| Pandas and NumPy | Data manipulation and numerical analysis |
+| Matplotlib | Data visualization |
+| SciPy | Statistical analysis |
+| Scikit-learn | Preprocessing, classification and model evaluation |
+| Imbalanced-learn | Random oversampling and modelling pipelines |
+| Jupyter Notebook | Documented analytical workflow |
+| GitHub | Project documentation and version control |
 
-- Precision and recall
-- F1 score
-- PR-AUC and ROC-AUC
-- Confusion matrix
-- Model interpretation
+## Project Files
 
-## Technologies
+- **Jupyter Notebook (.ipynb):** complete Python workflow, methodology, visualizations and findings.
+- **HTML analysis (.html):** browser-readable export of the notebook, with saved results.
+- **Final research report (.pdf):** detailed research methodology, results and conclusions.
+- **Final presentation (.pptx and .pdf):** concise summary of the project and its findings.
+- **[requirements.txt](requirements.txt):** Python project dependencies.
 
-- Python
-- Pandas and NumPy
-- Matplotlib and Seaborn
-- Scikit-learn
-- Jupyter Notebook
-- Git and GitHub
+## Reproducing the Analysis
 
-## Preliminary Findings
+### 1. Clone the repository
 
-Initial descriptive analysis indicates that:
+```bash
+git clone https://github.com/DanielAquinoCasas/capstone_project_TMU.git
+cd capstone_project_TMU
+```
 
-- Approximately **14.6%** of Canadian households reported dissatisfaction with housing affordability, using survey weights.
-- Households in dwellings not owned by a household member reported higher dissatisfaction (20.8%) than households in member-owned dwellings (11.3%).
-- British Columbia (21.8%) and Ontario (16.7%) showed relatively high estimated dissatisfaction rates.
-- Dissatisfaction did not decrease consistently across higher household-income categories.
+### 2. Install dependencies
 
-These are descriptive estimates. Statistical uncertainty and associations adjusted for other characteristics have not yet been fully evaluated.
+Python 3.13 is the version used for the project environment. Creating a dedicated virtual environment is recommended.
 
-## Limitations
+```bash
+python -m venv .venv
+```
 
-- The survey is cross-sectional and cannot establish causal relationships.
-- Housing satisfaction is self-reported.
-- Geographic detail is limited by the public-use dataset.
-- Survey weights and appropriate variance-estimation methods are necessary for population inference.
-- Findings reflect the 2022 survey period.
-- Machine learning predictions are intended for research and planning, not individual housing eligibility decisions.
+Activate the environment on Windows (Command Prompt):
 
-## Reproducibility
+```bat
+.venv\Scripts\activate.bat
+```
 
-The analysis is developed in Python using Jupyter Notebook.
+Or on macOS/Linux:
 
-Instructions for installing dependencies and running the complete analytical pipeline will be added as the project develops.
+```bash
+source .venv/bin/activate
+```
+
+Install the project dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 3. Obtain the survey data
+
+Obtain the 2022 Canadian Housing Survey PUMF and accompanying bootstrap weights from Statistics Canada, subject to the applicable access and use conditions.
+
+The notebook expects these files:
+
+- `Chs2022ecl_pumf.csv`
+- `Chs2022ecl_pumf_bsw.csv`
+
+Update the dataset paths in the notebook to point to your local copies, including the bootstrap file path in the additional statistical analysis section.
+
+### 4. Run the notebook
+
+Open the Jupyter Notebook in VS Code with the Python and Jupyter extensions, or in another compatible Jupyter environment. Select the environment created above as the kernel, then execute the cells in order.
+
+If you only want to review the existing analysis, download and open the HTML file in a web browser. No Python installation is required for this option.
+
+## Limitations and Future Work
+
+- Survey responses are self-reported, and observed associations do not establish causality.
+- Class imbalance and limited precision constrain the model's usefulness for individual predictions.
+- Survey-weighted descriptive estimates and model evaluation metrics serve different purposes and should not be interpreted interchangeably.
+- The final test split is drawn from the same survey dataset; independent external validation would be needed before operational use.
+- Future work could explore additional predictors, decision-threshold optimization, alternative imbalance-handling strategies and validation on independent survey data.
 
 ## Data Source and Acknowledgements
 
-Statistics Canada — Canadian Housing Survey, 2022 Public Use Microdata File.
+Statistics Canada – Canadian Housing Survey (CHS), 2022, Public Use Microdata File and bootstrap weights.
 
-Official source: https://www150.statcan.gc.ca/n1/en/catalogue/46250001
-
-This project is an independent academic analysis and is not an official Statistics Canada publication.
-
-## Project Status
-
-**In progress** — Data profiling and exploratory analysis are underway. Predictive modelling and final evaluation are planned.
+This project was completed as part of the Data Analytics capstone at Toronto Metropolitan University. The analysis and interpretations are the author's own and do not represent official findings or recommendations from Statistics Canada.
